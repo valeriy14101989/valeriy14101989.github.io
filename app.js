@@ -22,7 +22,7 @@ mail.addEventListener('click', e => {
 // Count-up numbers in the hero card
 function countUp(el) {
   const end = +el.dataset.count, suf = el.dataset.suffix || '';
-  if (reduce) return;
+  if (reduce || location.search.includes('still')) return;
   const t0 = performance.now(), dur = 1400;
   const step = now => {
     const p = Math.min((now - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
