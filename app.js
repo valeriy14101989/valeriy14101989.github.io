@@ -32,6 +32,26 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
+// Hero title: wrap every word so it can rise on its own
+(() => {
+  const h1 = document.querySelector('h1');
+  let n = 0;
+  const wrap = node => [...node.childNodes].forEach(ch => {
+    if (ch.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      ch.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const s = document.createElement('span');
+        s.className = 'w'; s.textContent = part; s.style.animationDelay = (0.15 + n++ * 0.07) + 's';
+        frag.append(s);
+      });
+      ch.replaceWith(frag);
+    } else if (ch.nodeType === 1) wrap(ch);
+  });
+  if (!reduce) wrap(h1);
+})();
+
 // Reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -40,7 +60,8 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(e.target);
 }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = (i % 3) * 70 + 'ms';
+  const sib = [...el.parentElement.children].filter(x => x.classList.contains('reveal'));
+  el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + 'ms';
   io.observe(el);
 });
 

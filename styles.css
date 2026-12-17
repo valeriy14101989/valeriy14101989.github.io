@@ -95,7 +95,15 @@ h2 span{font:500 13px var(--f-mono);color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
 .svc{padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:transform .4s var(--ease),border-color .3s}
 .svc:hover{transform:translateY(-4px);border-color:var(--line2)}
-.svc::before{counter-increment:s;content:"0" counter(s);font:500 12px var(--f-mono);color:var(--accent);display:block;margin-bottom:14px}
+.svc{position:relative;overflow:hidden}
+.svc::before{counter-increment:s;content:"0" counter(s);position:absolute;right:20px;top:20px;font:500 12px var(--f-mono);color:var(--dim)}
+.svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .9s var(--ease) .3s}
+.svc.in::after{width:100%}
+.ico{width:46px;height:46px;padding:10px;border-radius:14px;margin-bottom:16px;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);stroke-width:1.7;transition:transform .5s var(--ease),background .3s}
+.ico *{stroke-dasharray:80;stroke-dashoffset:80}
+.svc.in .ico *{animation:draw 1.3s var(--ease) forwards;animation-delay:inherit}
+.svc:hover .ico{transform:rotate(-8deg) scale(1.08);background:color-mix(in srgb,var(--accent) 22%,transparent)}
+@keyframes draw{to{stroke-dashoffset:0}}
 .svc h3{font:700 20px/1.2 var(--f-head);letter-spacing:-.02em;margin-bottom:8px}
 .svc p{color:var(--muted);font-size:15.5px}
 
@@ -147,3 +155,64 @@ h2 span{font:500 13px var(--f-mono);color:var(--accent)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---------- motion ---------- */
+/* hero: words rise one by one */
+.js .hero-copy .tag,.js .hero-copy .lead,.js .hero-copy .cta{opacity:0;transform:translateY(16px);animation:up .8s var(--ease) forwards}
+.js .hero-copy .tag{animation-delay:.05s}
+.js .hero-copy .lead{animation-delay:.75s}
+.js .hero-copy .cta{animation-delay:.9s}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);filter:blur(6px);animation:word .7s var(--ease) forwards}
+@keyframes word{to{opacity:1;transform:none;filter:none}}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* hero card: card first, then stats pop in */
+.js .card-id{transform:translateY(30px) scale(.96)}
+.js .card-id.in{transform:none;transition-duration:1s}
+.id-top img{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.js .stats li{opacity:0;transform:translateY(14px) scale(.94);transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .3s}
+.js .card-id.in .stats li{opacity:1;transform:none}
+.js .card-id.in .stats li:nth-child(1){transition-delay:.25s}
+.js .card-id.in .stats li:nth-child(2){transition-delay:.35s}
+.js .card-id.in .stats li:nth-child(3){transition-delay:.45s}
+.js .card-id.in .stats li:nth-child(4){transition-delay:.55s}
+.stats li:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+
+/* section titles: number slides, line grows */
+h2{position:relative}
+.js h2.reveal span{display:inline-block;transform:translateX(-12px);opacity:0;transition:all .6s var(--ease) .15s}
+.js h2.reveal.in span{transform:none;opacity:1}
+
+/* experience: card slides in, bullets follow */
+.js .job.reveal{transform:translateX(-28px)}
+.js .job.reveal.in{transform:none}
+.js .job li{opacity:0;transform:translateX(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .job.in li{opacity:1;transform:none}
+.js .job.in li:nth-child(1){transition-delay:.2s}.js .job.in li:nth-child(2){transition-delay:.28s}
+.js .job.in li:nth-child(3){transition-delay:.36s}.js .job.in li:nth-child(4){transition-delay:.44s}
+.js .job.in li:nth-child(5){transition-delay:.52s}.js .job.in li:nth-child(6){transition-delay:.6s}
+.badge{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}}
+
+/* services and proofs: rise with a slight tilt */
+.js .svc.reveal{transform:translateY(30px) scale(.97)}
+.js .svc.reveal.in{transform:none}
+.js .proofs figure.reveal{transform:translateY(34px) rotate(1.5deg)}
+.js .proofs figure.reveal:nth-child(2){transform:translateY(34px) rotate(-1.5deg)}
+.js .proofs figure.reveal.in{transform:none}
+.proofs figure{transition:transform .5s var(--ease),border-color .3s}
+.proofs figure:hover{border-color:var(--line2)}
+.proofs figure.in:hover{transform:translateY(-4px)}
+
+/* contact links */
+.js .clinks a{opacity:0;transform:translateY(14px)}
+.js .contact-box.in .clinks a{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .3s}
+.js .contact-box.in .clinks a:nth-child(2){transition-delay:.1s}
+.js .contact-box.in .clinks a:nth-child(3){transition-delay:.2s}
+
+@media (prefers-reduced-motion:reduce){
+  h1 .w,.js .hero-copy .tag,.js .hero-copy .lead,.js .hero-copy .cta,.js .stats li,.js .job li,.js .clinks a,.js h2.reveal span{opacity:1!important;transform:none!important;filter:none!important}
+  .ico *{stroke-dashoffset:0}
+}
+h1 em .w{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
