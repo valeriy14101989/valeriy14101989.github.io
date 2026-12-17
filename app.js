@@ -1,5 +1,7 @@
 document.documentElement.classList.add('js');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = location.search.includes('still');
+const reduce = still || matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (still) document.documentElement.classList.add('still');
 
 // Theme toggle (saved in the browser)
 document.getElementById('themeBtn').addEventListener('click', () => {
@@ -22,7 +24,7 @@ mail.addEventListener('click', e => {
 // Count-up numbers in the hero card
 function countUp(el) {
   const end = +el.dataset.count, suf = el.dataset.suffix || '';
-  if (reduce || location.search.includes('still')) return;
+  if (reduce) return;
   const t0 = performance.now(), dur = 1400;
   const step = now => {
     const p = Math.min((now - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));

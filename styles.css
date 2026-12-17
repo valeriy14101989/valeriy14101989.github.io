@@ -216,3 +216,4 @@ h2{position:relative}
   .ico *{stroke-dashoffset:0}
 }
 h1 em .w{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}.still .reveal,.still .hero-copy>*,.still .stats li,.still .clinks a{opacity:1!important;transform:none!important;filter:none!important}
