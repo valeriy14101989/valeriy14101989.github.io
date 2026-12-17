@@ -54,17 +54,31 @@ function countUp(el) {
   if (!reduce) wrap(h1);
 })();
 
-// Reveal on scroll
+// Reveal on scroll: plays every time a block enters the screen,
+// resets once it has fully left, so scrolling back up or down replays it
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in');
-  e.target.querySelectorAll('[data-count]').forEach(countUp);
-  io.unobserve(e.target);
-}), { threshold: .12 });
-document.querySelectorAll('.reveal').forEach((el, i) => {
+  const el = e.target;
+  if (e.isIntersecting && e.intersectionRatio >= .12) {
+    if (el.classList.contains('in')) return;
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(countUp);
+  } else if (!e.isIntersecting) {
+    el.classList.remove('in');
+  }
+}), { threshold: [0, .12] });
+document.querySelectorAll('.reveal').forEach(el => {
   const sib = [...el.parentElement.children].filter(x => x.classList.contains('reveal'));
   el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + 'ms';
   io.observe(el);
 });
+
+// Hero text: replay the word-by-word entrance when the hero comes back
+const heroCopy = document.querySelector('.hero-copy');
+if (heroCopy && !reduce) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) heroCopy.classList.add('play');
+    else heroCopy.classList.remove('play');
+  }).observe(heroCopy);
+} else if (heroCopy) heroCopy.classList.add('play');
 
 document.getElementById('yr').textContent = new Date().getFullYear();
